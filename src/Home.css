@@ -1,0 +1,100 @@
+/* Layout container */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+/* Main content area */
+.main-content {
+  display: flex;
+  flex: 1; /* fills all space above footer */
+  overflow: hidden; /* prevents scrolling inside main content */
+}
+
+
+/* Left Sidebar */
+.left-sidebar {
+  flex: 1;
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  padding: 1rem;
+  overflow-y: auto;
+  min-width: 200px; /* keeps sidebar same size */
+}
+
+/* Sidebar items (hidden but space reserved) */
+.left-sidebar ul li {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s ease;  /* smoother and slower */
+  visibility: hidden;
+}
+
+/* When sidebar hovered → items slide in one by one */
+.left-sidebar:hover ul li {
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+}
+
+/* Staggered animation (slower & smooth) */
+.left-sidebar:hover ul li:nth-child(1) {
+  transition-delay: 0s;
+}
+.left-sidebar:hover ul li:nth-child(2) {
+  transition-delay: 0.3s;
+}
+.left-sidebar:hover ul li:nth-child(3) {
+  transition-delay: 0.6s;
+}
+.left-sidebar:hover ul li:nth-child(4) {
+  transition-delay: 0.9s;
+}
+
+
+/* Middle Content */
+.middle-content {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+}
+
+.carousel-custom {
+  min-height: 100%;
+}
+
+.carousel-item-custom {
+  height: 100%;
+}
+
+.carousel-item-custom img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* Right Sidebar */
+.right-sidebar {
+  flex: 1;
+  background-color: #f8f9fa;
+  border-left: 1px solid #dee2e6;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+/* Footer */
+.footer {
+  background-color: #343a40;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
